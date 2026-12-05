@@ -62,27 +62,23 @@ app.get("/api/review-config", (_request, response) => {
   response.json({ googleReviewUrl: process.env.GOOGLE_REVIEW_URL || "" });
 });
 
-app.get("/ambica-logo.jpg", (_request, response) => {
-  response.sendFile(path.join(__dirname, "ambica logo.jpg.jpeg"));
-});
-
 app.get("/api/review-keywords", (request, response) => {
-  const ambicaKeywords = [
-    "Teaching Quality",
-    "Faculty Support",
-    "Doubt Solving",
-    "Study Material",
-    "Personal Attention",
-    "Learning Environment",
-    "Course Structure",
-    "Communication & Management",
+  const giftShopKeywords = [
+    "Product Quality",
+    "Gift Selection",
+    "Home Decor",
+    "Showpiece Collection",
+    "Staff Service",
+    "Value for Money",
+    "Shop Ambience",
+    "Packaging",
   ];
   const keywordsByRating = {
-    1: ambicaKeywords,
-    2: ambicaKeywords,
-    3: ambicaKeywords,
-    4: ambicaKeywords,
-    5: ambicaKeywords,
+    1: giftShopKeywords,
+    2: giftShopKeywords,
+    3: giftShopKeywords,
+    4: giftShopKeywords,
+    5: giftShopKeywords,
   };
   const rating = Number(request.query.rating);
   const labels =
@@ -170,7 +166,7 @@ app.get("/", (_request, response) => {
 
 app.listen(port, () => {
   console.log(
-    `Ambica Classes review page is running at http://localhost:${port}`,
+    `The World's Gift Mall review page is running at http://localhost:${port}`,
   );
 });
 

@@ -1,8 +1,8 @@
 {
-  "name": "maharaja-readymade-reviews",
+  "name": "worlds-gift-mall-reviews",
   "version": "1.0.0",
   "private": true,
-  "description": "Ambica Classes review suggestion page backed by rating-specific MongoDB collections",
+  "description": "The World's Gift Mall review suggestion page backed by rating-specific MongoDB collections",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
