@@ -1,8 +1,8 @@
 {
-  "name": "worlds-gift-mall-reviews",
+  "name": "sunshine-banquet-hall-reviews",
   "version": "1.0.0",
   "private": true,
-  "description": "The World's Gift Mall review suggestion page backed by rating-specific MongoDB collections",
+  "description": "Sunshine Banquet Hall review suggestion page backed by a single MongoDB collection",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

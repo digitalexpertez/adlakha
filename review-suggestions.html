@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f3f7f3" />
     <meta
+      id="business-description"
       name="description"
-      content="Share an honest review of your shopping experience at The World's Gift Mall."
+      content="Share an honest review of your experience at Sunshine Banquet Hall."
     />
-    <title>The World's Gift Mall · Share your experience</title>
+    <title>Sunshine Banquet Hall · Share your experience</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       html {
@@ -63,23 +64,32 @@
             <div
               class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-lg shadow-green-700/10"
             >
-              <svg
-                class="size-7 text-green-700"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path d="M3 9h18v12H3V9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-                <path d="M2 9h20V5H2v4ZM12 5v16" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-                <path d="M12 5H8.5A2.5 2.5 0 1 1 11 2.5L12 5Zm0 0h3.5A2.5 2.5 0 1 0 13 2.5L12 5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-              </svg>
+              <img
+                id="business-logo"
+                src="/assets/ambica-logo.png"
+                alt="Ambica logo"
+                class="size-full object-contain"
+              />
             </div>
             <div>
-              <p class="text-sm font-bold tracking-tight text-slate-900">
-                The World's Gift Mall
+              <p
+                id="business-name"
+                class="text-sm font-bold tracking-tight text-slate-900"
+                title="Alternative listing: Sunshine Hotel & Banquet Hall"
+              >
+                Sunshine Banquet Hall
               </p>
-              <p class="mt-0.5 text-xs font-medium text-slate-500">
-                Gifts · Home Decor · Showpieces
+              <p
+                id="business-category"
+                class="mt-0.5 text-xs font-medium text-slate-500"
+              >
+                Banquet Hall · Weddings, parties and functions
+              </p>
+              <p
+                id="business-rating"
+                class="mt-0.5 text-[11px] font-semibold text-green-700"
+              >
+                5.0 Google rating · 3 reviews
               </p>
             </div>
           </div>
@@ -95,155 +105,17 @@
               id="page-title"
               class="text-[28px] leading-tight font-bold tracking-[-0.04em] text-slate-950 sm:text-[32px]"
             >
-              The World's Gift Mall
+              Sunshine Banquet Hall
             </h1>
-            <p class="mt-2 text-sm leading-6 text-slate-500">
-              How was your shopping experience? Share an honest rating, choose
-              what stood out, and edit a draft so it reflects your own words.
+            <p
+              id="business-intro"
+              class="mt-2 text-sm leading-6 text-slate-500"
+            >
+              How was your experience at Sunshine Banquet Hall? Review the
+              three suggestions below and edit one so it reflects your own
+              words.
             </p>
           </div>
-
-          <section
-            id="rating-section"
-            class="mt-7 rounded-2xl border border-slate-100 bg-slate-50/80 p-4 transition-opacity duration-300 sm:p-5"
-            aria-labelledby="rating-title"
-          >
-            <div class="flex items-center justify-between gap-3">
-              <h2
-                id="rating-title"
-                class="text-sm font-semibold text-slate-800"
-              >
-                Rate your experience at The World's Gift Mall
-              </h2>
-              <span
-                id="rating-label"
-                class="text-xs font-medium text-slate-400"
-                aria-live="polite"
-                >Select 1–5</span
-              >
-            </div>
-            <div
-              id="stars"
-              class="mt-3 flex items-center justify-between gap-1"
-              role="group"
-              aria-label="Rate your experience from 1 to 5 stars"
-            >
-              <button
-                type="button"
-                class="star-button flex size-12 items-center justify-center rounded-xl text-[34px] leading-none text-slate-300 transition hover:scale-110 hover:bg-amber-50 hover:text-amber-400 focus-visible:ring-4 focus-visible:ring-green-200 focus-visible:outline-none sm:size-[58px] sm:text-[40px]"
-                data-rating="1"
-                aria-label="1 star"
-                aria-pressed="false"
-              >
-                ★
-              </button>
-              <button
-                type="button"
-                class="star-button flex size-12 items-center justify-center rounded-xl text-[34px] leading-none text-slate-300 transition hover:scale-110 hover:bg-amber-50 hover:text-amber-400 focus-visible:ring-4 focus-visible:ring-green-200 focus-visible:outline-none sm:size-[58px] sm:text-[40px]"
-                data-rating="2"
-                aria-label="2 stars"
-                aria-pressed="false"
-              >
-                ★
-              </button>
-              <button
-                type="button"
-                class="star-button flex size-12 items-center justify-center rounded-xl text-[34px] leading-none text-slate-300 transition hover:scale-110 hover:bg-amber-50 hover:text-amber-400 focus-visible:ring-4 focus-visible:ring-green-200 focus-visible:outline-none sm:size-[58px] sm:text-[40px]"
-                data-rating="3"
-                aria-label="3 stars"
-                aria-pressed="false"
-              >
-                ★
-              </button>
-              <button
-                type="button"
-                class="star-button flex size-12 items-center justify-center rounded-xl text-[34px] leading-none text-slate-300 transition hover:scale-110 hover:bg-amber-50 hover:text-amber-400 focus-visible:ring-4 focus-visible:ring-green-200 focus-visible:outline-none sm:size-[58px] sm:text-[40px]"
-                data-rating="4"
-                aria-label="4 stars"
-                aria-pressed="false"
-              >
-                ★
-              </button>
-              <button
-                type="button"
-                class="star-button flex size-12 items-center justify-center rounded-xl text-[34px] leading-none text-slate-300 transition hover:scale-110 hover:bg-amber-50 hover:text-amber-400 focus-visible:ring-4 focus-visible:ring-green-200 focus-visible:outline-none sm:size-[58px] sm:text-[40px]"
-                data-rating="5"
-                aria-label="5 stars"
-                aria-pressed="false"
-              >
-                ★
-              </button>
-            </div>
-            <p class="mt-2 text-center text-xs text-slate-500">
-              Choose your honest rating to see a random matching review idea
-            </p>
-          </section>
-
-          <section
-            id="keyword-section"
-            class="mt-6 hidden rounded-2xl border border-slate-100 bg-white p-4 sm:p-5"
-            aria-labelledby="keyword-title"
-          >
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <h2
-                  id="keyword-title"
-                  class="text-sm font-semibold text-slate-800"
-                >
-                  What did you work with us on?
-                </h2>
-                <p class="mt-1 text-xs leading-5 text-slate-500">
-                  Select keywords to find reviews that contain those words.
-                </p>
-              </div>
-              <button
-                id="clear-keywords"
-                type="button"
-                class="shrink-0 text-xs font-semibold text-green-700 hover:text-green-900"
-              >
-                Clear all
-              </button>
-            </div>
-            <label class="mt-4 block">
-              <span class="sr-only">Search keywords</span>
-              <input
-                id="keyword-search"
-                type="search"
-                placeholder="Search keywords…"
-                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm transition outline-none placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-100"
-              />
-            </label>
-            <div
-              id="keyword-list"
-              class="mt-3 flex max-h-52 flex-wrap gap-2 overflow-y-auto"
-              aria-label="Review keywords"
-            ></div>
-            <div class="mt-4 flex gap-2">
-              <input
-                id="custom-keyword"
-                type="text"
-                maxlength="80"
-                placeholder="Add your own keyword"
-                class="min-w-0 flex-1 rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none placeholder:text-slate-400 focus:border-green-500 focus:ring-4 focus:ring-green-100"
-              />
-              <button
-                id="add-custom-keyword"
-                type="button"
-                class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-              >
-                Add
-              </button>
-            </div>
-            <div class="mt-5 border-t border-slate-100 pt-4">
-              <button
-                id="generate-reviews"
-                type="button"
-                class="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-green-700/20 transition hover:bg-green-700 focus-visible:ring-4 focus-visible:ring-green-200 focus-visible:outline-none"
-              >
-                Find matching reviews
-              </button>
-            </div>
-          </section>
 
           <div
             id="loading-state"
@@ -429,11 +301,11 @@
               stroke-linejoin="round"
             />
           </svg>
-          <a href="https://worldsgiftcard.com" target="_blank" rel="noopener noreferrer" class="text-green-700 hover:underline">worldsgiftcard.com</a>
-          <span aria-hidden="true"> · </span>
-          <a href="tel:+919104040407" class="text-green-700 hover:underline">+91 91040 40407</a>
-          <span aria-hidden="true"> · </span>
-          Rajkot, Gujarat 360001
+          <span id="business-footer"
+            >Bus Stand, Dhebar Road, near Kanak Road, Karanpara · 4th Floor,
+            Lift No. 3 ·
+            Rajkot, Gujarat 360001</span
+          >
         </div>
       </section>
     </main>
@@ -446,6 +318,8 @@
           ? `http://${window.location.hostname}:3000`
           : "";
       const apiUrl = (route) => `${API_BASE_URL}${route}`;
+      document.getElementById("business-logo").src =
+        apiUrl("/assets/ambica-logo.png");
       let googleReviewUrl = "";
       const MAX_REVIEW_LENGTH = 4000;
 
@@ -458,6 +332,7 @@
           if (!response.ok)
             throw new Error("Review link config request failed.");
           const config = await response.json();
+          applyBusinessConfig(config.business);
           if (
             typeof config.googleReviewUrl === "string" &&
             config.googleReviewUrl.trim()
@@ -485,16 +360,45 @@
       }
       loadPublicConfig();
 
-      const starButtons = [...document.querySelectorAll(".star-button")];
-      const ratingLabel = document.getElementById("rating-label");
-      const ratingSection = document.getElementById("rating-section");
+      function applyBusinessConfig(business) {
+        if (!business || typeof business !== "object") return;
+
+        const name = business.name || "Sunshine Banquet Hall";
+        const category = business.category || "Banquet Hall";
+        const type = business.type || "Weddings, parties and functions";
+        const city = business.city || "Rajkot";
+        const state = business.state || "Gujarat";
+        const pinCode = business.pinCode || "360001";
+        const address =
+          business.address ||
+          "Bus Stand, Dhebar Road, near Kanak Road, Karanpara";
+        const floor = business.floor || "4th Floor, Lift No. 3";
+        const rating = business.rating || "5.0";
+        const reviewCount = business.reviewCount || "3";
+
+        document.title = `${name} · Share your experience`;
+        document.getElementById("business-description").content =
+          `Share an honest review of your experience at ${name}.`;
+        document.getElementById("business-name").textContent = name;
+        document.getElementById("business-name").title =
+          `Alternative listing: ${business.alternateName || "Sunshine Hotel & Banquet Hall"}`;
+        document.getElementById("business-category").textContent =
+          `${category} · ${type}`;
+        document.getElementById("business-rating").textContent =
+          `${rating} Google rating · ${reviewCount} reviews`;
+        document.getElementById("page-title").textContent = name;
+        document.getElementById("business-intro").textContent =
+          `How was your experience at ${name}? Review the three suggestions below and edit one so it reflects your own words.`;
+        document.getElementById("business-footer").textContent =
+          `${address} · ${floor} · ${city}, ${state} ${pinCode}`;
+      }
+
       const loadingState = document.getElementById("loading-state");
       const statusMessage = document.getElementById("status-message");
       const suggestionsSection = document.getElementById("suggestions-section");
       const draftSection = document.getElementById("draft-section");
       const reviewCard = document.getElementById("review-card");
       const reviewText = document.getElementById("review-text");
-      const reviewStars = document.getElementById("review-stars");
       const reviewCounter = document.getElementById("review-counter");
       const draft = document.getElementById("review-draft");
       const characterCount = document.getElementById("character-count");
@@ -507,21 +411,9 @@
       const previousButton = document.getElementById("previous-review");
       const nextButton = document.getElementById("next-review");
 
-      let selectedRating = 0;
       let reviews = [];
       let currentReviewIndex = 0;
       let activeRequest = null;
-
-      function updateStars(rating, hoverRating = 0) {
-        const visibleRating = hoverRating || rating;
-        starButtons.forEach((button) => {
-          const value = Number(button.dataset.rating);
-          const isSelected = value <= visibleRating;
-          button.classList.toggle("text-amber-400", isSelected);
-          button.classList.toggle("text-slate-300", !isSelected);
-          button.setAttribute("aria-pressed", String(value === rating));
-        });
-      }
 
       function setStatus(message, type = "info") {
         statusMessage.textContent = message;
@@ -573,8 +465,6 @@
         const text = reviews[currentReviewIndex];
         reviewText.textContent = text;
         reviewCounter.textContent = `${currentReviewIndex + 1}/${reviews.length}`;
-        reviewStars.textContent = "★".repeat(selectedRating);
-        reviewStars.setAttribute("aria-label", `${selectedRating} star rating`);
         draft.value = text;
         updateDraftState();
         reviewCard.classList.remove("review-enter");
@@ -582,18 +472,12 @@
         reviewCard.classList.add("review-enter");
       }
 
-      async function getReviewsForRating(rating, keywords, signal) {
-        // The server maps this rating to its own configured MongoDB collection.
-        const query = new URLSearchParams();
-        keywords.forEach((keyword) => query.append("keyword", keyword));
-        const response = await fetch(
-          apiUrl(`/api/reviews/${rating}?${query}`),
-          {
-            headers: { Accept: "application/json" },
-            cache: "no-store",
-            signal,
-          },
-        );
+      async function getReviews(signal) {
+        const response = await fetch(apiUrl("/api/reviews"), {
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+          signal,
+        });
         const data = await response.json();
         if (!response.ok) {
           throw new Error(
@@ -609,11 +493,10 @@
           .slice(0, 3);
       }
 
-      async function loadReviews(rating, keywords) {
+      async function loadReviews() {
         if (activeRequest) activeRequest.abort();
         const controller = new AbortController();
         activeRequest = controller;
-        selectedRating = rating;
         reviews = [];
         currentReviewIndex = 0;
         clearStatus();
@@ -621,21 +504,13 @@
         draftSection.classList.add("hidden");
         loadingState.classList.remove("hidden");
         loadingState.classList.add("flex");
-        ratingLabel.textContent = `${rating} of 5 selected`;
-        ratingSection.classList.add("opacity-60");
-        updateStars(rating);
 
         try {
-          // With no keywords, the API returns random suggestions from the selected rating collection.
-          const items = await getReviewsForRating(
-            rating,
-            keywords,
-            controller.signal,
-          );
+          const items = await getReviews(controller.signal);
           if (controller.signal.aborted) return;
           if (!items.length) {
             setStatus(
-              "No review suggestions are currently available for this rating. Please try again later.",
+              "No review suggestions are currently available. Please try again later.",
             );
             draftSection.classList.remove("hidden");
             draft.value = "";
@@ -662,27 +537,11 @@
           if (activeRequest === controller) {
             loadingState.classList.add("hidden");
             loadingState.classList.remove("flex");
-            ratingSection.classList.remove("opacity-60");
             activeRequest = null;
           }
         }
       }
 
-      starButtons.forEach((button) => {
-        button.addEventListener("mouseenter", () =>
-          updateStars(selectedRating, Number(button.dataset.rating)),
-        );
-        button.addEventListener("focus", () =>
-          updateStars(selectedRating, Number(button.dataset.rating)),
-        );
-      });
-      document
-        .getElementById("stars")
-        .addEventListener("mouseleave", () => updateStars(selectedRating));
-      document.getElementById("stars").addEventListener("focusout", (event) => {
-        if (!event.currentTarget.contains(event.relatedTarget))
-          updateStars(selectedRating);
-      });
       previousButton.addEventListener("click", () =>
         showReview(currentReviewIndex - 1),
       );
@@ -754,112 +613,6 @@
         );
       });
 
-      const keywordSection = document.getElementById("keyword-section");
-      const keywordList = document.getElementById("keyword-list");
-      const keywordSearch = document.getElementById("keyword-search");
-      const customKeywordInput = document.getElementById("custom-keyword");
-      let availableKeywords = [];
-      let selectedKeywords = new Set();
-
-      function renderKeywords() {
-        const query = keywordSearch.value.trim().toLocaleLowerCase();
-        const matching = availableKeywords.filter((keyword) =>
-          keyword.label.toLocaleLowerCase().includes(query),
-        );
-        keywordList.replaceChildren();
-        if (!matching.length) {
-          const empty = document.createElement("p");
-          empty.className = "w-full py-2 text-sm text-slate-500";
-          empty.textContent = "No matching keywords. Add your own below.";
-          keywordList.append(empty);
-          return;
-        }
-        matching.forEach((keyword) => {
-          const chip = document.createElement("button");
-          const selected = selectedKeywords.has(keyword.label);
-          chip.type = "button";
-          chip.textContent = keyword.label;
-          chip.title = keyword.category || keyword.label;
-          chip.setAttribute("aria-pressed", String(selected));
-          chip.className = selected
-            ? "rounded-full border border-green-600 bg-green-600 px-3 py-2 text-xs font-semibold text-white transition"
-            : "rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-green-300 hover:bg-green-50 hover:text-green-800";
-          chip.addEventListener("click", () => {
-            if (selectedKeywords.has(keyword.label))
-              selectedKeywords.delete(keyword.label);
-            else selectedKeywords.add(keyword.label);
-            renderKeywords();
-          });
-          keywordList.append(chip);
-        });
-      }
-
-      async function loadKeywords(rating) {
-        try {
-          const response = await fetch(
-            apiUrl(`/api/review-keywords?rating=${rating}`),
-            {
-              headers: { Accept: "application/json" },
-              cache: "no-store",
-            },
-          );
-          const data = await response.json();
-          if (!response.ok || !Array.isArray(data.keywords)) {
-            throw new Error(data.error || "Could not load keyword options.");
-          }
-          availableKeywords = data.keywords.filter(
-            (item) =>
-              item && typeof item.label === "string" && item.label.trim(),
-          );
-          renderKeywords();
-        } catch (error) {
-          setStatus(
-            error instanceof Error
-              ? `${error.message} You can still add a custom keyword.`
-              : "Could not load keyword options. You can still add a custom keyword.",
-            "error",
-          );
-        }
-      }
-
-      function addCustomKeyword() {
-        const label = customKeywordInput.value.trim().slice(0, 80);
-        if (!label) return;
-        const existing = availableKeywords.find(
-          (keyword) =>
-            keyword.label.toLocaleLowerCase() === label.toLocaleLowerCase(),
-        );
-        const canonicalLabel = existing?.label || label;
-        if (!existing)
-          availableKeywords.push({ label: canonicalLabel, category: "Custom" });
-        selectedKeywords.add(canonicalLabel);
-        customKeywordInput.value = "";
-        renderKeywords();
-      }
-
-      function generateReviews() {
-        if (!selectedRating) {
-          setStatus(
-            "Please choose a star rating before generating drafts.",
-            "error",
-          );
-          return;
-        }
-        if (!selectedKeywords.size) {
-          setStatus(
-            "Select at least one keyword that reflects your experience.",
-            "error",
-          );
-          keywordSection.scrollIntoView({
-            behavior: "smooth",
-            block: "center",
-          });
-          return;
-        }
-
-        loadReviews(selectedRating, [...selectedKeywords]);
-      }
-
       function renderVariations() {
         const variationList = document.getElementById("variation-list");
         variationList.replaceChildren();
@@ -873,7 +626,7 @@
             "mb-2 flex flex-wrap items-center justify-between gap-2";
           const title = document.createElement("span");
           title.className = "text-sm font-bold text-slate-800";
-          title.textContent = `Suggestion ${index + 1} · ${"★".repeat(selectedRating)}`;
+          title.textContent = `Suggestion ${index + 1}`;
           const source = document.createElement("span");
           source.className =
             "rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-green-800";
@@ -927,52 +680,11 @@
         });
       }
 
-      document.addEventListener(
-        "click",
-        (event) => {
-          const target = event.target.closest("button");
-          if (!target) return;
-          if (target.classList.contains("star-button")) {
-            event.stopImmediatePropagation();
-            event.preventDefault();
-            selectedRating = Number(target.dataset.rating);
-            reviews = [];
-            selectedKeywords.clear();
-            clearStatus();
-            ratingLabel.textContent = `${selectedRating} of 5 selected`;
-            updateStars(selectedRating);
-            keywordSection.classList.add("hidden");
-            suggestionsSection.classList.add("hidden");
-            draftSection.classList.add("hidden");
-            loadReviews(selectedRating, []);
-          } else if (target.id === "regenerate-reviews") {
-            event.stopImmediatePropagation();
-            event.preventDefault();
-            if (selectedRating && selectedKeywords.size)
-              loadReviews(selectedRating, [...selectedKeywords]);
-          } else if (target.id === "generate-reviews") {
-            event.stopImmediatePropagation();
-            event.preventDefault();
-            generateReviews();
-          } else if (target.id === "clear-keywords") {
-            event.stopImmediatePropagation();
-            selectedKeywords.clear();
-            renderKeywords();
-          } else if (target.id === "add-custom-keyword") {
-            event.stopImmediatePropagation();
-            addCustomKeyword();
-          }
-        },
-        true,
-      );
+      document
+        .getElementById("regenerate-reviews")
+        .addEventListener("click", () => loadReviews());
 
-      keywordSearch.addEventListener("input", renderKeywords);
-      customKeywordInput.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          addCustomKeyword();
-        }
-      });
+      loadReviews();
     </script>
   </body>
 </html>

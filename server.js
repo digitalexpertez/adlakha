@@ -7,13 +7,7 @@ const { MongoClient } = require("mongodb");
 const app = express();
 const port = Number(process.env.PORT) || 3000;
 const textField = process.env.REVIEW_TEXT_FIELD || "review";
-const collectionNames = {
-  1: process.env.MONGO_COLLECTION_1 || "reviews_1_star",
-  2: process.env.MONGO_COLLECTION_2 || "reviews_2_star",
-  3: process.env.MONGO_COLLECTION_3 || "reviews_3_star",
-  4: process.env.MONGO_COLLECTION_4 || "reviews_4_star",
-  5: process.env.MONGO_COLLECTION_5 || "reviews_5_star",
-};
+const collectionName = process.env.MONGO_COLLECTION_1 || "reviews";
 
 let mongoClient;
 let mongoClientPromise;
@@ -58,27 +52,49 @@ app.use("/api", (request, response, next) => {
   return next();
 });
 
+app.use("/assets", express.static(path.join(__dirname, "assets")));
+
 app.get("/api/review-config", (_request, response) => {
-  response.json({ googleReviewUrl: process.env.GOOGLE_REVIEW_URL || "" });
+  response.json({
+    googleReviewUrl: process.env.GOOGLE_REVIEW_URL || "",
+    business: {
+      name: process.env.BUSINESS_NAME || "Sunshine Banquet Hall",
+      alternateName:
+        process.env.BUSINESS_ALTERNATE_NAME || "Sunshine Hotel & Banquet Hall",
+      category: process.env.BUSINESS_CATEGORY || "Banquet Hall",
+      type:
+        process.env.BUSINESS_TYPE || "Weddings, parties and functions",
+      city: process.env.BUSINESS_CITY || "Rajkot",
+      state: process.env.BUSINESS_STATE || "Gujarat",
+      country: process.env.BUSINESS_COUNTRY || "India",
+      pinCode: process.env.BUSINESS_PIN_CODE || "360001",
+      address:
+        process.env.BUSINESS_ADDRESS ||
+        "Bus Stand, Dhebar Road, near Kanak Road, Karanpara",
+      floor: process.env.BUSINESS_FLOOR || "4th Floor, Lift No. 3",
+      rating: process.env.BUSINESS_RATING || "5.0",
+      reviewCount: process.env.BUSINESS_REVIEW_COUNT || "3",
+    },
+  });
 });
 
 app.get("/api/review-keywords", (request, response) => {
-  const giftShopKeywords = [
-    "Product Quality",
-    "Gift Selection",
-    "Home Decor",
-    "Showpiece Collection",
+  const banquetHallKeywords = [
+    "Venue Ambience",
+    "Event Setup",
+    "Food & Catering",
     "Staff Service",
     "Value for Money",
-    "Shop Ambience",
-    "Packaging",
+    "Parking Access",
+    "Cleanliness",
+    "Event Coordination",
   ];
   const keywordsByRating = {
-    1: giftShopKeywords,
-    2: giftShopKeywords,
-    3: giftShopKeywords,
-    4: giftShopKeywords,
-    5: giftShopKeywords,
+    1: banquetHallKeywords,
+    2: banquetHallKeywords,
+    3: banquetHallKeywords,
+    4: banquetHallKeywords,
+    5: banquetHallKeywords,
   };
   const rating = Number(request.query.rating);
   const labels =
@@ -92,17 +108,10 @@ app.get("/api/review-keywords", (request, response) => {
   });
 });
 
-app.get("/api/reviews/:rating", async (request, response) => {
-  const rating = Number(request.params.rating);
-  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
-    return response
-      .status(400)
-      .json({ error: "Rating must be a whole number from 1 to 5." });
-  }
-
+app.get("/api/reviews", async (_request, response) => {
   try {
     const db = await getDatabase();
-    const collection = db.collection(collectionNames[rating]);
+    const collection = db.collection(collectionName);
     const documents = await collection.find({}).limit(1000).toArray();
     const fieldCandidates = [
       textField,
@@ -113,13 +122,6 @@ app.get("/api/reviews/:rating", async (request, response) => {
       "comment",
       "body",
     ];
-    const keywords = request.query.keyword;
-    const selectedKeywords = (
-      Array.isArray(keywords) ? keywords : keywords ? [keywords] : []
-    )
-      .map((keyword) => String(keyword).trim().toLocaleLowerCase())
-      .filter(Boolean);
-
     const matchingReviews = documents
       .map((document) => {
         if (typeof document === "string") return document;
@@ -130,14 +132,7 @@ app.get("/api/reviews/:rating", async (request, response) => {
         }
         return "";
       })
-      .filter(
-        (review) =>
-          review &&
-          (!selectedKeywords.length ||
-            selectedKeywords.some((keyword) =>
-              review.toLocaleLowerCase().includes(keyword),
-            )),
-      );
+      .filter(Boolean);
 
     // Shuffle matching reviews so the regenerate button can show different ideas.
     for (let index = matchingReviews.length - 1; index > 0; index -= 1) {
@@ -155,7 +150,7 @@ app.get("/api/reviews/:rating", async (request, response) => {
       error:
         error.status === 503
           ? error.message
-          : "Could not read the selected rating collection. Check the MongoDB URI, database, and collection names.",
+          : "Could not read the review collection. Check the MongoDB URI, database, and MONGO_COLLECTION_1.",
     });
   }
 });
@@ -166,7 +161,7 @@ app.get("/", (_request, response) => {
 
 app.listen(port, () => {
   console.log(
-    `The World's Gift Mall review page is running at http://localhost:${port}`,
+    `Sunshine Banquet Hall review page is running at http://localhost:${port}`,
   );
 });
 
