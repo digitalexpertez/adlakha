@@ -7,9 +7,9 @@
     <meta
       id="business-description"
       name="description"
-      content="Share an honest review of your experience at Sunshine Banquet Hall."
+      content="Share an honest review of your experience at Sakshi Chugh Makeup House."
     />
-    <title>Sunshine Banquet Hall · Share your experience</title>
+    <title>Sakshi Chugh Makeup House · Share your experience</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       html {
@@ -62,28 +62,25 @@
         <div class="p-6 sm:p-9">
           <div class="mb-8 flex items-center gap-3">
             <div
-              class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-lg shadow-green-700/10"
+              id="business-logo"
+              class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-pink-700 text-sm font-bold tracking-[0.12em] text-white shadow-lg shadow-pink-700/15"
+              aria-hidden="true"
             >
-              <img
-                id="business-logo"
-                src="/assets/ambica-logo.png"
-                alt="Ambica logo"
-                class="size-full object-contain"
-              />
+              SC
             </div>
             <div>
               <p
                 id="business-name"
                 class="text-sm font-bold tracking-tight text-slate-900"
-                title="Alternative listing: Sunshine Hotel & Banquet Hall"
+                title="Sakshi Chugh Makeup House"
               >
-                Sunshine Banquet Hall
+                Sakshi Chugh Makeup House
               </p>
               <p
                 id="business-category"
                 class="mt-0.5 text-xs font-medium text-slate-500"
               >
-                Banquet Hall · Weddings, parties and functions
+                Makeup Artist · Bridal, party and occasion makeup
               </p>
               <p
                 id="business-rating"
@@ -105,13 +102,13 @@
               id="page-title"
               class="text-[28px] leading-tight font-bold tracking-[-0.04em] text-slate-950 sm:text-[32px]"
             >
-              Sunshine Banquet Hall
+              Sakshi Chugh Makeup House
             </h1>
             <p
               id="business-intro"
               class="mt-2 text-sm leading-6 text-slate-500"
             >
-              How was your experience at Sunshine Banquet Hall? Review the
+              How was your experience at Sakshi Chugh Makeup House? Review the
               three suggestions below and edit one so it reflects your own
               words.
             </p>
@@ -302,9 +299,8 @@
             />
           </svg>
           <span id="business-footer"
-            >Bus Stand, Dhebar Road, near Kanak Road, Karanpara · 4th Floor,
-            Lift No. 3 ·
-            Rajkot, Gujarat 360001</span
+            >House No. 587, Lane 12, Gandhi Colony · Muzaffarnagar, Uttar
+            Pradesh – 251002</span
           >
         </div>
       </section>
@@ -318,8 +314,6 @@
           ? `http://${window.location.hostname}:3000`
           : "";
       const apiUrl = (route) => `${API_BASE_URL}${route}`;
-      document.getElementById("business-logo").src =
-        apiUrl("/assets/ambica-logo.png");
       let googleReviewUrl = "";
       const MAX_REVIEW_LENGTH = 4000;
 
@@ -363,16 +357,17 @@
       function applyBusinessConfig(business) {
         if (!business || typeof business !== "object") return;
 
-        const name = business.name || "Sunshine Banquet Hall";
-        const category = business.category || "Banquet Hall";
-        const type = business.type || "Weddings, parties and functions";
-        const city = business.city || "Rajkot";
-        const state = business.state || "Gujarat";
-        const pinCode = business.pinCode || "360001";
+        const name = business.name || "Sakshi Chugh Makeup House";
+        const category = business.category || "Makeup Artist";
+        const type =
+          business.type || "Bridal, party and occasion makeup";
+        const city = business.city || "Muzaffarnagar";
+        const state = business.state || "Uttar Pradesh";
+        const pinCode = business.pinCode || "251002";
         const address =
           business.address ||
-          "Bus Stand, Dhebar Road, near Kanak Road, Karanpara";
-        const floor = business.floor || "4th Floor, Lift No. 3";
+          "House No. 587, Lane 12, Gandhi Colony";
+        const floor = business.floor || "";
         const rating = business.rating || "5.0";
         const reviewCount = business.reviewCount || "3";
 
@@ -381,7 +376,7 @@
           `Share an honest review of your experience at ${name}.`;
         document.getElementById("business-name").textContent = name;
         document.getElementById("business-name").title =
-          `Alternative listing: ${business.alternateName || "Sunshine Hotel & Banquet Hall"}`;
+          business.alternateName || name;
         document.getElementById("business-category").textContent =
           `${category} · ${type}`;
         document.getElementById("business-rating").textContent =
@@ -390,7 +385,9 @@
         document.getElementById("business-intro").textContent =
           `How was your experience at ${name}? Review the three suggestions below and edit one so it reflects your own words.`;
         document.getElementById("business-footer").textContent =
-          `${address} · ${floor} · ${city}, ${state} ${pinCode}`;
+          [address, floor, `${city}, ${state} – ${pinCode}`]
+            .filter(Boolean)
+            .join(" · ");
       }
 
       const loadingState = document.getElementById("loading-state");

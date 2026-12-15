@@ -58,20 +58,20 @@ app.get("/api/review-config", (_request, response) => {
   response.json({
     googleReviewUrl: process.env.GOOGLE_REVIEW_URL || "",
     business: {
-      name: process.env.BUSINESS_NAME || "Sunshine Banquet Hall",
+      name: process.env.BUSINESS_NAME || "Sakshi Chugh Makeup House",
       alternateName:
-        process.env.BUSINESS_ALTERNATE_NAME || "Sunshine Hotel & Banquet Hall",
-      category: process.env.BUSINESS_CATEGORY || "Banquet Hall",
+        process.env.BUSINESS_ALTERNATE_NAME || "Sakshi Chugh Makeup House",
+      category: process.env.BUSINESS_CATEGORY || "Makeup Artist",
       type:
-        process.env.BUSINESS_TYPE || "Weddings, parties and functions",
-      city: process.env.BUSINESS_CITY || "Rajkot",
-      state: process.env.BUSINESS_STATE || "Gujarat",
+        process.env.BUSINESS_TYPE || "Bridal, party and occasion makeup",
+      city: process.env.BUSINESS_CITY || "Muzaffarnagar",
+      state: process.env.BUSINESS_STATE || "Uttar Pradesh",
       country: process.env.BUSINESS_COUNTRY || "India",
-      pinCode: process.env.BUSINESS_PIN_CODE || "360001",
+      pinCode: process.env.BUSINESS_PIN_CODE || "251002",
       address:
         process.env.BUSINESS_ADDRESS ||
-        "Bus Stand, Dhebar Road, near Kanak Road, Karanpara",
-      floor: process.env.BUSINESS_FLOOR || "4th Floor, Lift No. 3",
+        "House No. 587, Lane 12, Gandhi Colony",
+      floor: process.env.BUSINESS_FLOOR || "",
       rating: process.env.BUSINESS_RATING || "5.0",
       reviewCount: process.env.BUSINESS_REVIEW_COUNT || "3",
     },
@@ -79,22 +79,22 @@ app.get("/api/review-config", (_request, response) => {
 });
 
 app.get("/api/review-keywords", (request, response) => {
-  const banquetHallKeywords = [
-    "Venue Ambience",
-    "Event Setup",
-    "Food & Catering",
-    "Staff Service",
-    "Value for Money",
-    "Parking Access",
-    "Cleanliness",
-    "Event Coordination",
+  const makeupHouseKeywords = [
+    "Makeup Finish",
+    "Colour Selection",
+    "Skin Preparation",
+    "Artist Technique",
+    "Comfort & Consultation",
+    "Product Quality",
+    "Appointment Experience",
+    "Overall Look",
   ];
   const keywordsByRating = {
-    1: banquetHallKeywords,
-    2: banquetHallKeywords,
-    3: banquetHallKeywords,
-    4: banquetHallKeywords,
-    5: banquetHallKeywords,
+    1: makeupHouseKeywords,
+    2: makeupHouseKeywords,
+    3: makeupHouseKeywords,
+    4: makeupHouseKeywords,
+    5: makeupHouseKeywords,
   };
   const rating = Number(request.query.rating);
   const labels =
@@ -161,7 +161,7 @@ app.get("/", (_request, response) => {
 
 app.listen(port, () => {
   console.log(
-    `Sunshine Banquet Hall review page is running at http://localhost:${port}`,
+    `Sakshi Chugh Makeup House review page is running at http://localhost:${port}`,
   );
 });
 
