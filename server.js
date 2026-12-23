@@ -58,43 +58,43 @@ app.get("/api/review-config", (_request, response) => {
   response.json({
     googleReviewUrl: process.env.GOOGLE_REVIEW_URL || "",
     business: {
-      name: process.env.BUSINESS_NAME || "Sakshi Chugh Makeup House",
+      name: process.env.BUSINESS_NAME || "Adlakha Bath",
       alternateName:
-        process.env.BUSINESS_ALTERNATE_NAME || "Sakshi Chugh Makeup House",
-      category: process.env.BUSINESS_CATEGORY || "Makeup Artist",
+        process.env.BUSINESS_ALTERNATE_NAME || "अदलखा बाथ",
+      category: process.env.BUSINESS_CATEGORY || "Tile Store",
       type:
-        process.env.BUSINESS_TYPE || "Bridal, party and occasion makeup",
-      city: process.env.BUSINESS_CITY || "Muzaffarnagar",
-      state: process.env.BUSINESS_STATE || "Uttar Pradesh",
+        process.env.BUSINESS_TYPE || "Tiles, sanitaryware and bath fittings",
+      city: process.env.BUSINESS_CITY || "Rudrapur",
+      state: process.env.BUSINESS_STATE || "Uttarakhand",
       country: process.env.BUSINESS_COUNTRY || "India",
-      pinCode: process.env.BUSINESS_PIN_CODE || "251002",
+      pinCode: process.env.BUSINESS_PIN_CODE || "263153",
       address:
         process.env.BUSINESS_ADDRESS ||
-        "House No. 587, Lane 12, Gandhi Colony",
+        "Railway Crossing, Bhurarani Road, Singh Colony",
       floor: process.env.BUSINESS_FLOOR || "",
-      rating: process.env.BUSINESS_RATING || "5.0",
-      reviewCount: process.env.BUSINESS_REVIEW_COUNT || "3",
+      rating: process.env.BUSINESS_RATING || "4.7",
+      reviewCount: process.env.BUSINESS_REVIEW_COUNT || "157",
     },
   });
 });
 
 app.get("/api/review-keywords", (request, response) => {
-  const makeupHouseKeywords = [
-    "Makeup Finish",
-    "Colour Selection",
-    "Skin Preparation",
-    "Artist Technique",
-    "Comfort & Consultation",
-    "Product Quality",
-    "Appointment Experience",
-    "Overall Look",
+  const bathStoreKeywords = [
+    "Tile Quality",
+    "Design Selection",
+    "Colour & Finish",
+    "Product Range",
+    "Sanitaryware",
+    "Fittings & Accessories",
+    "Staff Guidance",
+    "Overall Experience",
   ];
   const keywordsByRating = {
-    1: makeupHouseKeywords,
-    2: makeupHouseKeywords,
-    3: makeupHouseKeywords,
-    4: makeupHouseKeywords,
-    5: makeupHouseKeywords,
+    1: bathStoreKeywords,
+    2: bathStoreKeywords,
+    3: bathStoreKeywords,
+    4: bathStoreKeywords,
+    5: bathStoreKeywords,
   };
   const rating = Number(request.query.rating);
   const labels =
@@ -161,7 +161,7 @@ app.get("/", (_request, response) => {
 
 app.listen(port, () => {
   console.log(
-    `Sakshi Chugh Makeup House review page is running at http://localhost:${port}`,
+    `Adlakha Bath review page is running at http://localhost:${port}`,
   );
 });
 

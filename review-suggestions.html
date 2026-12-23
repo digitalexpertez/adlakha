@@ -7,9 +7,9 @@
     <meta
       id="business-description"
       name="description"
-      content="Share an honest review of your experience at Sakshi Chugh Makeup House."
+      content="Share an honest review of your experience at Adlakha Bath."
     />
-    <title>Sakshi Chugh Makeup House · Share your experience</title>
+    <title>Adlakha Bath · Share your experience</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       html {
@@ -63,30 +63,34 @@
           <div class="mb-8 flex items-center gap-3">
             <div
               id="business-logo"
-              class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-pink-700 text-sm font-bold tracking-[0.12em] text-white shadow-lg shadow-pink-700/15"
+              class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#171b2b] shadow-lg shadow-slate-900/10"
               aria-hidden="true"
             >
-              SC
+              <img
+                src="/assets/6e905a7a-4468-40dd-b0ce-1976ebc5cf5a.png"
+                alt=""
+                class="size-full object-cover"
+              />
             </div>
             <div>
               <p
                 id="business-name"
                 class="text-sm font-bold tracking-tight text-slate-900"
-                title="Sakshi Chugh Makeup House"
+                title="अदलखा बाथ"
               >
-                Sakshi Chugh Makeup House
+                Adlakha Bath
               </p>
               <p
                 id="business-category"
                 class="mt-0.5 text-xs font-medium text-slate-500"
               >
-                Makeup Artist · Bridal, party and occasion makeup
+                Tile Store · Tiles, sanitaryware and bath fittings
               </p>
               <p
                 id="business-rating"
                 class="mt-0.5 text-[11px] font-semibold text-green-700"
               >
-                5.0 Google rating · 3 reviews
+                4.7 Google rating · 157 reviews
               </p>
             </div>
           </div>
@@ -102,13 +106,13 @@
               id="page-title"
               class="text-[28px] leading-tight font-bold tracking-[-0.04em] text-slate-950 sm:text-[32px]"
             >
-              Sakshi Chugh Makeup House
+              Adlakha Bath
             </h1>
             <p
               id="business-intro"
               class="mt-2 text-sm leading-6 text-slate-500"
             >
-              How was your experience at Sakshi Chugh Makeup House? Review the
+              How was your experience at Adlakha Bath? Review the
               three suggestions below and edit one so it reflects your own
               words.
             </p>
@@ -299,8 +303,8 @@
             />
           </svg>
           <span id="business-footer"
-            >House No. 587, Lane 12, Gandhi Colony · Muzaffarnagar, Uttar
-            Pradesh – 251002</span
+            >Railway Crossing, Bhurarani Road, Singh Colony · Rudrapur,
+            Uttarakhand – 263153</span
           >
         </div>
       </section>
@@ -357,19 +361,19 @@
       function applyBusinessConfig(business) {
         if (!business || typeof business !== "object") return;
 
-        const name = business.name || "Sakshi Chugh Makeup House";
-        const category = business.category || "Makeup Artist";
+        const name = business.name || "Adlakha Bath";
+        const category = business.category || "Tile Store";
         const type =
-          business.type || "Bridal, party and occasion makeup";
-        const city = business.city || "Muzaffarnagar";
-        const state = business.state || "Uttar Pradesh";
-        const pinCode = business.pinCode || "251002";
+          business.type || "Tiles, sanitaryware and bath fittings";
+        const city = business.city || "Rudrapur";
+        const state = business.state || "Uttarakhand";
+        const pinCode = business.pinCode || "263153";
         const address =
           business.address ||
-          "House No. 587, Lane 12, Gandhi Colony";
+          "Railway Crossing, Bhurarani Road, Singh Colony";
         const floor = business.floor || "";
-        const rating = business.rating || "5.0";
-        const reviewCount = business.reviewCount || "3";
+        const rating = business.rating || "4.7";
+        const reviewCount = business.reviewCount || "157";
 
         document.title = `${name} · Share your experience`;
         document.getElementById("business-description").content =
